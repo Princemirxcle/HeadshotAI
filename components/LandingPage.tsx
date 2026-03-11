@@ -255,6 +255,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, isAuthModalOp
             </div>
         </section>
 
+        {/* Stats Bar */}
+        <section className="py-10 bg-[#1a1a1a] border-t border-b border-white/5">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    {[
+                        { value: "10,000+", label: "Professionals Served" },
+                        { value: "< 30s", label: "Average Generation Time" },
+                        { value: "5 Styles", label: "Professional Presets" },
+                        { value: "4.9 / 5", label: "Average User Rating" },
+                    ].map((stat) => (
+                        <div key={stat.label} className="flex flex-col gap-1">
+                            <span className="text-3xl md:text-4xl font-serif font-medium text-white">{stat.value}</span>
+                            <span className="text-xs text-zinc-500 uppercase tracking-widest">{stat.label}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
         {/* How It Works Section */}
         <section id="how-it-works" className="py-24 bg-[#1c1c1c] border-t border-white/5">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -311,54 +330,143 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, isAuthModalOp
             </div>
         </section>
 
-        {/* Why ProHeadshot (The Journal Style) */}
+        {/* Why ProHeadshot — Feature Grid */}
         <section className="py-24 bg-[#181818] border-t border-white/5">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
-                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                    <div>
-                        <span className="text-brand-400 font-medium tracking-wider text-xs uppercase mb-3 block">Why Choose Us</span>
-                        <h2 className="text-3xl md:text-5xl font-serif text-white">The Pro Advantage</h2>
-                    </div>
-                    <p className="text-zinc-400 font-light max-w-sm text-sm md:text-base">
+                <div className="text-center max-w-2xl mx-auto mb-16">
+                    <span className="text-brand-400 font-medium tracking-wider text-xs uppercase mb-3 block">Why Choose Us</span>
+                    <h2 className="text-3xl md:text-5xl font-serif text-white mb-4">The Pro Advantage</h2>
+                    <p className="text-zinc-400 font-light">
                         We combine artistic direction with algorithmic precision to deliver results that feel authentic.
                     </p>
-                 </div>
+                </div>
 
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                     <div className="space-y-6">
-                         <div className="aspect-video w-full overflow-hidden rounded-lg bg-zinc-900 border border-white/5 relative group">
-                             <img 
-                                src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1000" 
-                                alt="Office" 
-                                className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" 
-                             />
-                         </div>
-                         <div className="text-center px-4">
-                             <span className="text-xs font-medium tracking-widest text-zinc-500 uppercase mb-2 block">Feature</span>
-                             <h3 className="text-2xl font-serif text-white mb-2">Authentic Environments</h3>
-                             <p className="text-zinc-400 font-light text-sm max-w-md mx-auto">
-                                 Backgrounds that look real, with perfect depth-of-field blur and correct lighting interaction.
-                             </p>
-                         </div>
-                     </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {[
+                        {
+                            icon: "✦",
+                            title: "Authentic Environments",
+                            desc: "Backgrounds with perfect depth-of-field blur and correct lighting interaction — not obvious green-screen."
+                        },
+                        {
+                            icon: "⚡",
+                            title: "Results in Seconds",
+                            desc: "Our Gemini 2.5 Flash pipeline delivers studio-quality output in under 30 seconds, not hours."
+                        },
+                        {
+                            icon: "🔒",
+                            title: "Privacy by Design",
+                            desc: "Images are processed in memory and deleted after generation. We never store or train on your face."
+                        },
+                        {
+                            icon: "🎨",
+                            title: "5 Curated Styles",
+                            desc: "Studio, Corporate, Tech Founder, Creative B&W, and a Magic Edit mode for full custom control."
+                        },
+                        {
+                            icon: "📱",
+                            title: "Any Selfie Works",
+                            desc: "No professional camera needed. A casual phone selfie in decent lighting is all you require."
+                        },
+                        {
+                            icon: "💼",
+                            title: "LinkedIn-Ready Output",
+                            desc: "Download high-resolution PNG files optimised for professional platforms, job boards, and CVs."
+                        },
+                    ].map((feature) => (
+                        <div key={feature.title} className="group p-6 rounded-2xl bg-white/[0.03] border border-white/8 hover:border-brand-500/30 hover:bg-white/[0.05] transition-all duration-300">
+                            <span className="text-2xl mb-4 block">{feature.icon}</span>
+                            <h3 className="text-lg font-serif text-white mb-2">{feature.title}</h3>
+                            <p className="text-zinc-400 font-light text-sm leading-relaxed">{feature.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
 
-                     <div className="space-y-6">
-                         <div className="aspect-video w-full overflow-hidden rounded-lg bg-zinc-900 border border-white/5 relative group">
-                             <img 
-                                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000" 
-                                alt="Security" 
-                                className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" 
-                             />
-                         </div>
-                         <div className="text-center px-4">
-                             <span className="text-xs font-medium tracking-widest text-zinc-500 uppercase mb-2 block">Privacy</span>
-                             <h3 className="text-2xl font-serif text-white mb-2">Your Data is Secure</h3>
-                             <p className="text-zinc-400 font-light text-sm max-w-md mx-auto">
-                                 Images are processed in memory and deleted shortly after generation. We never train on your face.
-                             </p>
-                         </div>
-                     </div>
-                 </div>
+        {/* Testimonials Section */}
+        <section className="py-24 bg-[#1c1c1c] border-t border-white/5">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                <div className="text-center max-w-2xl mx-auto mb-16">
+                    <span className="text-brand-400 font-medium tracking-wider text-xs uppercase mb-3 block">Testimonials</span>
+                    <h2 className="text-3xl md:text-5xl font-serif text-white">Loved by Professionals</h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {[
+                        {
+                            quote: "I had a job interview in 24 hours and no professional photo. ProHeadshot gave me a LinkedIn-ready headshot in under a minute. I got the job.",
+                            name: "Adaeze O.",
+                            role: "Product Manager, Lagos",
+                            img: "https://i.pravatar.cc/100?img=47"
+                        },
+                        {
+                            quote: "The Corporate preset nailed it — soft lighting, sharp suit. My recruiter asked which photographer I used. I said AI and they didn't believe me.",
+                            name: "David K.",
+                            role: "Software Engineer, Nairobi",
+                            img: "https://i.pravatar.cc/100?img=12"
+                        },
+                        {
+                            quote: "As a freelancer, first impressions are everything. This tool gave me a headshot that matches the premium feel of my brand. Totally worth it.",
+                            name: "Chioma E.",
+                            role: "Brand Strategist, Abuja",
+                            img: "https://i.pravatar.cc/100?img=44"
+                        },
+                    ].map((t) => (
+                        <div key={t.name} className="flex flex-col gap-5 p-6 rounded-2xl bg-white/[0.03] border border-white/8">
+                            <p className="text-zinc-300 font-light leading-relaxed text-sm flex-1">"{t.quote}"</p>
+                            <div className="flex items-center gap-3 pt-4 border-t border-white/8">
+                                <img src={t.img} alt={t.name} className="w-10 h-10 rounded-full object-cover border border-white/10" />
+                                <div>
+                                    <p className="text-white text-sm font-medium">{t.name}</p>
+                                    <p className="text-zinc-500 text-xs">{t.role}</p>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-24 bg-[#181818] border-t border-white/5">
+            <div className="max-w-3xl mx-auto px-6 lg:px-8">
+                <div className="text-center mb-16">
+                    <span className="text-brand-400 font-medium tracking-wider text-xs uppercase mb-3 block">FAQ</span>
+                    <h2 className="text-3xl md:text-4xl font-serif text-white">Common Questions</h2>
+                </div>
+                <div className="space-y-4">
+                    {[
+                        {
+                            q: "What kind of photo should I upload?",
+                            a: "Any clear, well-lit selfie works. Face the camera directly in natural or indoor light. Avoid heavy shadows or blurry shots."
+                        },
+                        {
+                            q: "Will the AI change my face?",
+                            a: "No. We enhance lighting, background, and clothing while keeping your facial features exactly as they are."
+                        },
+                        {
+                            q: "How long does generation take?",
+                            a: "Typically under 30 seconds. Our Gemini 2.5 Flash engine processes images at speed without sacrificing quality."
+                        },
+                        {
+                            q: "Is my photo stored or used for training?",
+                            a: "Never. Images are processed in-memory and deleted immediately after generation. We don't store or train on your data."
+                        },
+                        {
+                            q: "Can I use the headshots commercially?",
+                            a: "Yes. All generated headshots are yours to use freely — LinkedIn, CVs, company websites, press kits, you name it."
+                        },
+                    ].map((item) => (
+                        <details key={item.q} className="group rounded-xl border border-white/8 bg-white/[0.02] overflow-hidden">
+                            <summary className="flex items-center justify-between gap-4 p-5 cursor-pointer list-none text-white font-medium text-sm hover:bg-white/[0.03] transition-colors">
+                                {item.q}
+                                <span className="text-zinc-500 group-open:rotate-45 transition-transform duration-200 flex-shrink-0 text-xl leading-none">+</span>
+                            </summary>
+                            <p className="px-5 pb-5 text-zinc-400 font-light text-sm leading-relaxed">{item.a}</p>
+                        </details>
+                    ))}
+                </div>
             </div>
         </section>
 

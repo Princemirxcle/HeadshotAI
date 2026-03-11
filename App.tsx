@@ -197,13 +197,46 @@ const App = () => {
         )}
       </main>
       
-      {/* Simple Footer */}
-      <footer className="border-t border-white/5 py-8 bg-brand-900">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col items-center gap-4">
-            <a href="https://www.producthunt.com/products/proheadshot-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-proheadshot-ai" target="_blank" rel="noopener noreferrer">
-                <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1079365&theme=dark&t=1771077041545" alt="ProHeadshot AI - Turn any selfie into a studio-quality headshot in seconds. | Product Hunt" width="250" height="54" />
-            </a>
-            <p className="text-zinc-600 text-sm">&copy; {new Date().getFullYear()} ProHeadshot AI. All rights reserved.</p>
+      {/* Footer */}
+      <footer className="border-t border-white/5 py-14 bg-brand-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+            {/* Brand */}
+            <div className="flex flex-col gap-3">
+              <span className="text-lg font-bold tracking-tight text-white">ProHeadshot<span className="font-normal">AI</span></span>
+              <p className="text-zinc-500 text-sm leading-relaxed max-w-xs">
+                Turn any selfie into a studio-quality professional headshot in seconds using AI.
+              </p>
+              <a href="https://www.producthunt.com/products/proheadshot-ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-proheadshot-ai" target="_blank" rel="noopener noreferrer" className="mt-2 w-fit">
+                <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1079365&theme=dark&t=1771077041545" alt="ProHeadshot AI on Product Hunt" width="200" height="43" />
+              </a>
+            </div>
+
+            {/* Product */}
+            <div className="flex flex-col gap-3">
+              <span className="text-xs font-medium text-zinc-400 uppercase tracking-widest mb-1">Product</span>
+              {[
+                { label: 'Get Started', action: () => navigateTo(isAuthenticated ? 'editor' : 'landing') },
+                { label: 'Pricing', action: () => navigateTo('pricing') },
+              ].map((link) => (
+                <button key={link.label} onClick={link.action} className="text-sm text-zinc-500 hover:text-white transition-colors text-left w-fit">
+                  {link.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Legal */}
+            <div className="flex flex-col gap-3">
+              <span className="text-xs font-medium text-zinc-400 uppercase tracking-widest mb-1">Legal</span>
+              {['Privacy Policy', 'Terms of Service'].map((item) => (
+                <span key={item} className="text-sm text-zinc-500">{item}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-white/5 pt-6">
+            <p className="text-zinc-600 text-xs text-center">&copy; {new Date().getFullYear()} ProHeadshot AI. All rights reserved.</p>
+          </div>
         </div>
       </footer>
     </div>
