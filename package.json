@@ -12,6 +12,8 @@
     "@google/genai": "^1.30.0",
     "@supabase/supabase-js": "2.45.0",
     "@vercel/analytics": "^1.5.0",
+    "dialkit": "^1.1.0",
+    "motion": "^12.38.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-easy-crop": "^5.5.6",
